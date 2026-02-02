@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5a52d5;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg: #f9f9ff;
+            --white: #fff;
+            --nav-height: 80px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body { background: var(--bg); color: var(--text-dark); line-height: 1.6; }
+
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* -------- NAVBAR -------- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+
+        nav ul { display: flex; gap: 30px; }
+        nav a {
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+        }
+        nav a.active, nav a:hover { color: var(--primary); }
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -5px;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+
+        /* -------- HERO SECTION -------- */
+        main { 
+            margin-top: var(--nav-height);
+            min-height: calc(100vh - var(--nav-height));
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 5%;
+        }
+
+        .hero { display: flex; flex-wrap: wrap; max-width: 1200px; align-items: center; justify-content: space-between; }
+
+        .hero-text {
+            flex: 1; min-width: 300px; padding-right: 50px;
+            animation: slideLeft 1s ease forwards;
+        }
+        .hero-text h1 { font-size: 3rem; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
+        .hero-text h1 span { color: var(--primary); }
+        .hero-text h2 { font-size: 1.5rem; font-weight: 500; color: var(--text-light); margin-bottom: 20px; }
+        .hero-text p { font-size: 1rem; color: var(--text-light); margin-bottom: 30px; max-width: 500px; }
+        .cta .btn {
+            display: inline-block; padding: 12px 30px; border-radius: 30px; font-weight: 600; font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+        .btn.primary {
+            background: var(--primary); color: var(--white);
+        }
+        .btn.primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .hero-img { flex: 1; min-width: 300px; display: flex; justify-content: center; animation: slideRight 1s ease forwards; }
+        .hero-img img {
+            width: 350px; height: 350px; object-fit: cover; border-radius: 50%; border: 5px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); animation: float 6s ease-in-out infinite;
+        }
+
+        /* -------- ANIMATIONS -------- */
+        @keyframes slideLeft { from {opacity:0; transform: translateX(-50px);} to {opacity:1; transform: translateX(0);} }
+        @keyframes slideRight { from {opacity:0; transform: translateX(50px);} to {opacity:1; transform: translateX(0);} }
+        @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+
+        /* -------- RESPONSIVE -------- */
+        @media(max-width:768px){
+            header { justify-content: center; }
+            nav { display:none; }
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-text { padding-right:0; margin-top: 30px; }
+            .hero-img img { width: 250px; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">My Portfolio</div>
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Skills.html">Skills</a></li>
+            <li><a href="Projects.html">Projects</a></li>
+            <li><a href="Contacts.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Hi, I'm <span>Harshini</span></h1>
+            <h2>Graduate Student & Frontend Developer</h2>
+            <p>I am a dedicated professional with a strong passion for learning and growth. 
+            I enjoy turning ideas into practical solutions and continuously improving my skills. 
+            This portfolio highlights my work, experience, and commitment to delivering quality results.</p>
+            <div class="cta">
+                <a href="Harshini_Resume.pdf" target="_blank" class="btn primary">View Resume</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="undraw_professional-woman-avatar_ivds.svg" alt="Harshini Portrait">
+        </div>
+    </section>
+</main>
+</body>
+</html>
